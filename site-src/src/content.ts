@@ -105,7 +105,7 @@ export const SKILLS = [
   { name: 'Languages', text: 'English and Hindi, native and fluent bilingual.' },
 ]
 export const SCHOOLS = [
-  { name: 'Rochester Institute of Technology, Dubai', degree: 'BSc Finance · Fall 2026 term GPA 3.4', when: '2024 to present', text: 'Coursework in financial modeling, corporate valuation, asset pricing, capital markets and econometric analysis.' },
+  { name: 'Rochester Institute of Technology, Dubai', degree: 'BSc Finance · Fall 2026 GPA 3.4', when: '2024 to present', text: 'Coursework in financial modeling, corporate valuation, asset pricing, capital markets and econometric analysis.' },
   { name: 'Emirates International School, Jumeirah', degree: 'International Baccalaureate Diploma Programme', when: 'Graduated 2024', text: 'Appointed School Prefect. Economics, mathematics and sciences.' },
   { name: 'Dubai International Academy', degree: 'IB Middle Years Programme', when: '2020 to 2022', text: '' },
   { name: 'Lancers International School', degree: 'IB Primary and Middle Years Programme', when: '2014 to 2020', text: '' },
