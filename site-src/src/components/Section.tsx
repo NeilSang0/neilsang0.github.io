@@ -9,7 +9,7 @@ export default function Section({ id, tone, title, kicker, z, children, classNam
   const style: CSSProperties = { background: dark ? '#0C0C0C' : '#FFFFFF', zIndex: z, position: 'relative' }
   return (
     <section id={id} className={`rounded-t-[32px] sm:rounded-t-[44px] md:rounded-t-[56px] -mt-8 sm:-mt-10 md:-mt-12 px-6 sm:px-10 md:px-16 lg:px-20 pt-16 sm:pt-20 md:pt-24 pb-20 sm:pb-24 md:pb-28 ${className}`} style={style}>
-      {dark && <Backdrop opacity={0.24} chart={backdrop} seed={seed ?? 1000 + z * 77} />}
+      <Backdrop tone={tone} opacity={dark ? 0.24 : 0.2} chart={backdrop} seed={seed ?? 1000 + z * 77} />
       <div className="max-w-[1240px] mx-auto relative">
         <FadeIn as="h2" y={30} className={`${dark ? 'hero-heading' : 'text-[#0C0C0C]'} font-black uppercase leading-none tracking-tight`} style={{ fontSize: 'clamp(2rem, 7vw, 92px)' }}>
           {title}

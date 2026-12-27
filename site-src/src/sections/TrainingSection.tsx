@@ -3,6 +3,7 @@ import { animate, motion, useInView, useMotionValueEvent, useScroll, useTransfor
 import FadeIn from '../components/FadeIn'
 import Section from '../components/Section'
 import Bridge from '../components/Bridge'
+import Backdrop from '../components/Backdrop'
 import { SIMULATIONS, UNDP, POSITION_GREEN, UNU } from '../content'
 
 const C = '#0C0C0C'
@@ -39,7 +40,8 @@ function SimulationRail() {
     <>
       <div ref={ref} className="hidden md:block" style={{ height: `${n * 80}vh` }}>
         <div className="sticky top-0 h-[100svh] flex flex-col justify-center overflow-hidden">
-          <div className="flex items-end justify-between gap-8 mb-8">
+          <Backdrop tone="light" opacity={0.28} seed={4242} />
+          <div className="relative flex items-end justify-between gap-8 mb-8">
             <div>
               <h3 className="font-black uppercase leading-none tracking-tight" style={{ color: C, fontSize: 'clamp(1.5rem, 3.4vw, 2.8rem)' }}>Job simulations</h3>
               <p className="font-light mt-2" style={{ color: C, opacity: 0.6, fontSize: '0.9rem' }}>{simCount} programmes issued by the firms through Forage. Every certificate is verifiable.</p>
@@ -53,10 +55,10 @@ function SimulationRail() {
               ))}
             </ol>
           </div>
-          <div className="h-px w-full mb-2" style={{ background: 'rgba(12,12,12,0.12)' }}>
+          <div className="relative h-px w-full mb-2" style={{ background: 'rgba(12,12,12,0.12)' }}>
             <motion.div className="h-px" style={{ scaleX: scrollYProgress, transformOrigin: '0 50%', background: 'linear-gradient(90deg,#B600A8,#7621B0,#BE4C00)', height: 2 }} />
           </div>
-          <motion.div className="flex" style={{ x, width: `${n * 100}%` }}>
+          <motion.div className="relative flex" style={{ x, width: `${n * 100}%` }}>
             {SIMULATIONS.map((t, ti) => (
               <div key={t.track} className="pr-16" style={{ width: `${100 / n}%` }}>
                 <div className="grid grid-cols-[auto_1fr] gap-x-10 items-start pt-6">
@@ -142,7 +144,7 @@ function Scores() {
 
 export default function TrainingSection() {
   return (
-    <Section id="training" tone="light" title="Training" kicker="What I studied on top of the degree: the firms' own job simulations, and the sustainability finance courses the research leans on." z={40}>
+    <Section id="training" tone="light" title="Training" kicker="What I studied on top of the degree: the firms' own job simulations, and the sustainability finance courses the research leans on." z={40} backdrop="none">
       <SimulationRail />
 
       <div className="mt-16 md:mt-10 pt-12" style={{ borderTop: '1px solid rgba(12,12,12,0.16)' }}>

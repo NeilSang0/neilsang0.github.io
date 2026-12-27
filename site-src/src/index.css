@@ -38,5 +38,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid #D7E2EA; outline-offs
 .fx-dash { stroke-dasharray: 4 6; animation: fx-dash 3s linear infinite; }
 @keyframes fx-spin { to { transform: rotate(360deg); } }
 .fx-spin { transform-origin: 50% 50%; transform-box: fill-box; animation: fx-spin 16s linear infinite; }
+.fx-grid-light {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(12,12,12,0.06) 0 1px, transparent 1px 72px),
+    repeating-linear-gradient(0deg, rgba(12,12,12,0.045) 0 1px, transparent 1px 36px);
+  animation: fx-grid-pan 30s linear infinite;
+}
 .fx-tape { animation: fx-drift-x 55s linear infinite; will-change: transform; }
-@media (prefers-reduced-motion: reduce) { .fx-drift, .fx-grid, .fx-pulse, .fx-cell, .fx-bar, .fx-dash, .fx-spin, .fx-tape { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fx-drift, .fx-grid, .fx-grid-light, .fx-pulse, .fx-cell, .fx-bar, .fx-dash, .fx-spin, .fx-tape { animation: none; } }
