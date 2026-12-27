@@ -101,10 +101,11 @@ export const SOLANDOR_FIGURES = [
   { value: '201', label: 'checked by their owners' },
 ]
 export const BINDLER_TEXT = 'Excel workbooks, decks and datasets for the regulations finance teams have to file, with every figure and threshold cited to the regulation it comes from and recalculated before listing. Free tools run in the browser with no sign-up, and the same rule engines are published as a JSON API.'
-// Read off bindler.co on 27 December 2026: the Flevy shelf line (28 workbooks
-// and the ETS dataset) and the free-tools line (17 calculators).
+// Read off bindler.co on 27 December 2026: its own tools line (41 workbooks,
+// 3 decks, a dataset, 3 Notion templates) and its free-tools line (17
+// calculators). The shelves are the five the site names.
 export const BINDLER_FIGURES = [
-  { value: '28', label: 'workbooks' },
+  { value: '41', label: 'workbooks' },
   { value: '17', label: 'free calculators' },
   { value: '5', label: 'shelves' },
 ]

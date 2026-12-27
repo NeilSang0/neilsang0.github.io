@@ -12,8 +12,8 @@ way: separate repo, separate host, separate account, separate session.
 - `shots/` are screenshots of Neil's own pages (solandor.co, bindler.co,
   GitHub, Apify) plus three rendered research cards; SSRN blocks headless
   capture so the paper cards are drawn from the paper facts instead.
-- Also `robots.txt`, `sitemap.xml`, two portrait sizes (`neil.jpg`,
-  `neil-sm.jpg`) and two IndexNow key files.
+- Also `robots.txt`, `sitemap.xml` and two IndexNow key files. The portraits
+  were deleted on 27 Sep 2026.
 - Hosted on **GitHub Pages** from this repo: `NeilSang0/neilsang0.github.io`,
   branch `main`, root. Push to `main` and Pages rebuilds in one to five minutes.
   There is nothing to "deploy" beyond `git push`.
@@ -32,8 +32,8 @@ or shared here. If a task needs the Solandor codebase, it is the wrong session.
 ## The parts that carry search value, keep them
 - `<link rel="canonical" href="https://neilsang0.github.io/">`
 - Person JSON-LD with `sameAs` to LinkedIn, GitHub, both SSRN papers, solandor.co
-- ProfilePage/Person JSON-LD only. The FAQPage node was dropped on 18 Sep 2026
-  because the new layout has no visible FAQ, and schema must match the page.
+- ProfilePage/Person JSON-LD plus a FAQPage node whose answers are the exact
+  strings the page shows, generated from `content.ts`.
 - Real text in the HTML, never injected by script
 
 ## Content rules
@@ -45,20 +45,37 @@ or shared here. If a task needs the Solandor codebase, it is the wrong session.
 - No long dashes in copy.
 
 ## Motion
-FadeIn (whileInView, once), Magnet portrait, scroll-driven marquee rows,
-character-by-character About text, sticky stacking project cards. The old
-liquid gold field is gone with the redesign. Magnet stops under
-`prefers-reduced-motion`.
+FadeIn (whileInView, once), Magnet on the hero figures, scroll-driven marquee
+rows. The sticky stacking cards and the character-by-character About text went
+with the 27 Dec redesign; `AnimatedText.tsx` is unused but kept. Magnet stops
+under `prefers-reduced-motion`.
 
-## Sections (18 Sep 2026, everything restored)
-Hero, marquee, About, Work, Projects (stacking cards), then rounded sheets
-alternating dark/white via `components/Section.tsx` with rising z-index:
-Research, Experience, Building (Bindler catalogue, Apify tools, Solandor),
-Simulations, Honours, Credentials, Skills, Education, FAQ, Contact. FAQPage
-schema is back in `site-src/index.html`; its answers are the same strings as
-`FAQ` in `content.ts`, and a build-time check is not automated, so keep them
-identical by hand. AIToolFinder was left out: its Workers URL on the revoked
-account no longer resolves.
+## Sections (redesigned 27 December 2026)
+Nine blocks in `App.tsx`, in order: `Header` (fixed, section links plus a
+scroll-progress rule), Hero, marquee strip, About (three lines: Publish, Build,
+Sell), **Work** (one card per venture: Solandor, Bindler with two disclosures,
+AIToolFinder), Research, **Experience** (roles and education side by side),
+**Background** (job simulations, credentials, honours, skills, each behind a
+count), FAQ, Contact. `components/Section.tsx` draws the sheet and the heading;
+`components/Disclosure.tsx` is the collapse. The ground flips dark to white
+three times, not ten, and z-index rises 10, 20, 30, 40, 50, 60.
+
+The fifteen-section build of 18 Sep 2026 is gone: Services, Projects and
+Building said the same thing three times, and Simulations, Honours, Credentials,
+Skills and Education were five sheets of list. Nothing was deleted from
+`content.ts`; it all still renders, just collapsed.
+
+FAQPage schema lives in `site-src/index.html` and is **generated** from
+`FAQ` in `content.ts`. When an answer changes, regenerate it rather than
+hand-editing, so the schema and the visible answer stay the same string.
+
+Figures on the page are read off the live sites and dated in a comment above
+them in `content.ts` (27 Dec 2026: Solandor 14,477 projects, 25 countries,
+1,596 GW, 201 owner-checked; Bindler 41 workbooks, 17 free calculators, five
+shelves). `shots/sol-home.jpg` and `shots/bin-home.jpg` were recaptured the
+same day so no screenshot contradicts a number beside it. Headless Chrome
+hangs on these pages with `--headless=new`; `--headless=old` with a fresh
+`--user-data-dir` works.
 
 ## Still open
 - Google Search Console verification: needs the meta tag from Neil, then
@@ -71,7 +88,9 @@ account no longer resolves.
 Neil ruled this site is the founder "about" page for Solandor and Bindler, so
 both now link here and share the entity ID `https://neilsang0.github.io/#person`
 (Solandor `lib/site.ts` + `components/public/structured-data.tsx`; Bindler
-`site/build_site.py` + `site/content/about.md`). The page carries a ProfilePage
+`site/build_site.py` + `site/content/about.md`). Neil's 12 Sep "Solandor does
+not link back" rule above was overturned by that ruling; the link stands. The
+page carries a ProfilePage
 graph; keep `description` equal to the meta description. The portrait was
 removed on 27 September 2026 at Neil's request, so there is no `image` node, no
 `og:image`, and `neil.jpg` / `neil-sm.jpg` are deleted (still in git history).

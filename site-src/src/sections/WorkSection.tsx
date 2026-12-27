@@ -44,8 +44,8 @@ function Venture({ n, name, role, href, hrefLabel, text, figures, shot, children
         </div>
         {shot && (
           <div className="relative min-h-[220px] lg:min-h-0 order-first lg:order-last">
-            <img src={shot} alt={`${name} home page`} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" style={{ opacity: 0.85, objectPosition: 'center 62%' }} />
-            <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(12,12,12,0.35) 0%, rgba(12,12,12,0.1) 45%, rgba(12,12,12,0.9) 100%)' }} />
+            <img src={shot} alt={`${name} home page`} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" style={{ opacity: 0.85 }} />
+            <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(12,12,12,0.25) 0%, rgba(12,12,12,0.05) 40%, rgba(12,12,12,0.88) 100%)' }} />
           </div>
         )}
       </div>
@@ -61,7 +61,7 @@ export default function WorkSection() {
 
         <Venture n="02" name="Bindler" role="Founder · 2026 to present" href={LINKS.bindler} hrefLabel="bindler.co" text={BINDLER_TEXT} figures={BINDLER_FIGURES} shot="shots/bin-home.jpg">
           <div className="mt-2">
-            <Disclosure title="The catalogue" count="28 workbooks">
+            <Disclosure title="The catalogue" count={`${CATALOGUE.reduce((n, g) => n + g.items.length, 0)} links`}>
               <p className="font-light mb-5" style={{ color: C, opacity: 0.6, fontSize: '0.85rem' }}>
                 {SHELVES}{' '}
                 {SHELF_LINKS.map(([l, h], i) => (
