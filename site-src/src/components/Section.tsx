@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import FadeIn from './FadeIn'
+import Backdrop from './Backdrop'
 
 // One sheet per section. The ground only changes where the page changes
 // subject, so the eye is not flipped between black and white every screen.
@@ -8,7 +9,8 @@ export default function Section({ id, tone, title, kicker, z, children, classNam
   const style: CSSProperties = { background: dark ? '#0C0C0C' : '#FFFFFF', zIndex: z, position: 'relative' }
   return (
     <section id={id} className={`rounded-t-[32px] sm:rounded-t-[44px] md:rounded-t-[56px] -mt-8 sm:-mt-10 md:-mt-12 px-6 sm:px-10 md:px-16 lg:px-20 pt-16 sm:pt-20 md:pt-24 pb-20 sm:pb-24 md:pb-28 ${className}`} style={style}>
-      <div className="max-w-[1240px] mx-auto">
+      {dark && <Backdrop opacity={0.22} />}
+      <div className="max-w-[1240px] mx-auto relative">
         <FadeIn as="h2" y={30} className={`${dark ? 'hero-heading' : 'text-[#0C0C0C]'} font-black uppercase leading-none tracking-tight`} style={{ fontSize: 'clamp(2rem, 7vw, 92px)' }}>
           {title}
         </FadeIn>

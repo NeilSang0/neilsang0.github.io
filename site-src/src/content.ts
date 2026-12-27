@@ -96,7 +96,15 @@ export const APIFY_TOOLS = [
   { name: 'GitHub Repo to RAG', text: 'Extracts full repositories into parsed AST trees in a single unified archive request, bypassing the 60 requests per hour unauthenticated rate threshold.' },
   { name: 'Zendesk, Discourse & WordPress Extractors', text: 'Three enterprise forum and CMS extractors with full taxonomy resolution, thread nesting preservation and cursor-based pagination recovery.' },
 ]
-export const AITOOLFINDER = { href: 'https://aitoolfinder.neil-lancers.workers.dev/', text: 'Performance comparison directory benchmarking over 50 enterprise and developer-focused AI tools across 10 taxonomy verticals, compiled on Cloudflare Workers edge architecture for sub-20ms global delivery.' }
+// Read off the live page on 27 December 2026: 550 tools, 17 categories.
+export const AITOOLFINDER = {
+  href: 'https://aitoolfinder.neil-lancers.workers.dev/',
+  text: 'An independent directory of AI tools, each one compared on features, pricing, what it is good at, what it is not, and the alternatives worth checking before you commit. Built on Cloudflare Workers and served from the edge.',
+  figures: [
+    { value: '550', label: 'Tools compared' },
+    { value: '17', label: 'Categories' },
+  ],
+}
 export const SOLANDOR_TEXT = 'A free catalogue of clean energy projects and the investors who fund them across the Gulf, South Asia and South East Asia. Every record names the public source it came from. Scheduled ingestion from regulatory filings, normalisation across inconsistent schemas, and the front end serving it, all on Cloudflare Workers.'
 // Figures read off the live homepage on 27 December 2026.
 export const SOLANDOR_FIGURES = [

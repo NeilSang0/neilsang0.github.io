@@ -46,9 +46,17 @@ or shared here. If a task needs the Solandor codebase, it is the wrong session.
 
 ## Motion
 FadeIn (whileInView, once), Magnet on the hero figures, scroll-driven marquee
-rows. The sticky stacking cards and the character-by-character About text went
-with the 27 Dec redesign; `AnimatedText.tsx` is unused but kept. Magnet stops
-under `prefers-reduced-motion`.
+rows, and the sticky stacking venture cards in `WorkSection` (useScroll on the
+stack, each card scaling to `1 - (total-1-i)*0.04`). The cards are held to the
+same height so the pile is even, which is why Bindler's catalogue and the Apify
+tools sit in disclosures under the stack and not inside the card.
+
+`components/Backdrop.tsx` is the finance backdrop behind the hero and every
+dark sheet: a panning grid, a candle run and a price line, drawn from a fixed
+seed so it is the same on every render, with the tile drawn twice and slid by
+half its width for a seamless loop. It carries no numbers on purpose, so the
+page can never show a figure that is not real. Both it and Magnet stop under
+`prefers-reduced-motion`. `AnimatedText.tsx` is unused but kept.
 
 ## Sections (redesigned 27 December 2026)
 Nine blocks in `App.tsx`, in order: `Header` (fixed, section links plus a

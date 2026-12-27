@@ -1,12 +1,14 @@
 import FadeIn from '../components/FadeIn'
 import Magnet from '../components/Magnet'
+import Backdrop from '../components/Backdrop'
 import { ContactButton } from '../components/Buttons'
 import { HERO_TAGLINE, FACTS } from '../content'
 
 export default function HeroSection() {
   return (
     <section id="top" className="relative min-h-[100svh] flex flex-col px-6 sm:px-10 md:px-16 lg:px-20 pt-24 md:pt-28 pb-10" style={{ overflowX: 'clip', background: '#0C0C0C' }}>
-      <div className="flex-1 flex flex-col justify-center max-w-[1240px] mx-auto w-full">
+      <Backdrop opacity={0.42} />
+      <div className="relative flex-1 flex flex-col justify-center max-w-[1240px] mx-auto w-full">
         <div className="overflow-hidden">
           <FadeIn as="h1" delay={0.1} y={40} className="hero-heading font-black uppercase tracking-tight leading-[0.86] text-[14vw] sm:text-[12vw] md:text-[10.5vw] lg:text-[9.5vw]">
             Hi, i&apos;m neil
@@ -26,7 +28,7 @@ export default function HeroSection() {
       </div>
 
       {/* The numbers that used to float in the corners, on one line where they read as a set. */}
-      <Magnet padding={110} strength={9} className="max-w-[1240px] mx-auto w-full">
+      <Magnet padding={110} strength={9} className="relative max-w-[1240px] mx-auto w-full">
         <FadeIn delay={0.6} y={24} className="grid grid-cols-2 sm:grid-cols-4 gap-y-7 gap-x-6 pt-8" style={{ borderTop: '1px solid rgba(215,226,234,0.14)' }}>
           {FACTS.map((f) => (
             <div key={f.label}>

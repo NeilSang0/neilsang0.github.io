@@ -16,3 +16,16 @@ body { -webkit-font-smoothing: antialiased; }
 }
 a:focus-visible, button:focus-visible { outline: 2px solid #D7E2EA; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* The finance backdrop: a grid that pans and a chart pair that slides by half
+   its own width, which is one whole tile, so the loop never shows a seam. */
+@keyframes fx-drift-x { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes fx-grid-pan { from { background-position: 0 0, 0 0; } to { background-position: 72px 36px, 72px 36px; } }
+.fx-drift { animation: fx-drift-x 120s linear infinite; will-change: transform; }
+.fx-grid {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(215,226,234,0.07) 0 1px, transparent 1px 72px),
+    repeating-linear-gradient(0deg, rgba(215,226,234,0.05) 0 1px, transparent 1px 36px);
+  animation: fx-grid-pan 30s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .fx-drift, .fx-grid { animation: none; } }
