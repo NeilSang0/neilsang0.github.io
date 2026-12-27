@@ -44,11 +44,11 @@ function SimulationRail() {
               <h3 className="font-black uppercase leading-none tracking-tight" style={{ color: C, fontSize: 'clamp(1.5rem, 3.4vw, 2.8rem)' }}>Job simulations</h3>
               <p className="font-light mt-2" style={{ color: C, opacity: 0.6, fontSize: '0.9rem' }}>{simCount} programmes issued by the firms through Forage. Every certificate is verifiable.</p>
             </div>
-            <ol className="flex gap-6 flex-none">
+            <ol className="flex gap-8 lg:gap-10 flex-none">
               {SIMULATIONS.map((t, i) => (
                 <li key={t.track} className="transition-opacity duration-300" style={{ opacity: i === active ? 1 : 0.32 }}>
-                  <span className="block font-light tabular-nums" style={{ color: C, fontSize: '0.62rem' }}>{`0${i + 1} / 0${n}`}</span>
-                  <span className="block font-medium uppercase tracking-[0.12em] mt-1 max-w-[16ch]" style={{ color: C, fontSize: '0.66rem' }}>{t.track}</span>
+                  <span className="block font-light tabular-nums" style={{ color: C, fontSize: 'clamp(0.8rem, 1vw, 0.95rem)' }}>{`0${i + 1} / 0${n}`}</span>
+                  <span className="block font-semibold uppercase tracking-[0.1em] leading-snug mt-1.5 max-w-[15ch]" style={{ color: C, fontSize: 'clamp(0.9rem, 1.25vw, 1.15rem)' }}>{t.track}</span>
                 </li>
               ))}
             </ol>
