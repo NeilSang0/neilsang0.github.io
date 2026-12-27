@@ -42,7 +42,7 @@ export const SERVICES = [
   { name: 'Clean energy data', text: 'Solandor, a free catalogue of clean energy projects and the investors who fund them across the Gulf, South Asia and South East Asia, every record traced to a named public source.' },
   { name: 'Finance workbooks', text: 'Bindler: source-cited Excel workbooks for CSRD, SFDR, EU Taxonomy, CBAM, IFRS S2, GHG Protocol, PCAF, green bonds and solar, wind and battery storage project finance.' },
   { name: 'Data extraction', text: 'Seven production tools on Apify for LLM retrieval pipelines: PDF to Markdown, HTML tables, documentation sites, GitHub repositories, Zendesk, Discourse and WordPress.' },
-  { name: 'Finance practice', text: 'Tally ERP entries, multi-currency bank and ledger reconciliation and Excel dataset work at GetMax DMCC; market-entry strategy with X-Culture; positioning for SYNK.' },
+  { name: 'Finance practice', text: 'Tally ERP entries, multi-currency bank and ledger reconciliation and Excel dataset work at GetMax DMCC; market-entry strategy with X-Culture.' },
 ]
 export const PROJECTS = [
   { name: 'Solandor', category: 'Founder', href: LINKS.solandor, images: ['shots/sol-home.jpg', 'shots/sol-projects.jpg', 'shots/sol-investors.jpg'] },
@@ -71,7 +71,6 @@ export const PAPERS = [
 ]
 export const EXPERIENCE = [
   { role: 'Finance & Accounts Intern', org: 'GetMax DMCC · Dubai, UAE', when: 'Jun to Aug 2026', text: 'Reviewed, verified and posted core financial entries in Tally ERP. Reconciled multi-currency bank statements and vendor balances. Cleaned and structured institutional financial datasets in Microsoft Excel and supported quantitative B2B lead generation streams.', tags: ['Tally ERP', 'Bank reconciliation', 'Ledger audit', 'Excel modeling'] },
-  { role: 'Marketing & Business Development Intern', org: 'SYNK · Remote', when: 'Apr 2026', text: 'Developed the foundational company one-liner and core positioning messaging framework for an emerging AI virtual events platform, conducting competitor narrative audits and value proposition synthesis.', tags: ['Brand architecture', 'Product positioning', 'AI systems'] },
   { role: 'International Business Consultant', org: 'X-Culture Global', when: 'Jan to May 2025', text: 'Led a cross-continental virtual team as project coordinator. Formulated a comprehensive international market-entry strategy addressing marketing positioning, human resource operations, international supply-chain logistics and multi-tier product localisation.', tags: ['Market expansion', 'Cross-border operations', 'Logistics strategy'] },
 ]
 const B = LINKS.bindler
