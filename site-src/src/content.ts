@@ -4,7 +4,8 @@ export const NAV = [
   { label: 'Work', href: '#work' },
   { label: 'Research', href: '#research' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Background', href: '#background' },
+  { label: 'Training', href: '#training' },
+  { label: 'Athlete', href: '#athlete' },
   { label: 'Contact', href: '#contact' },
 ]
 export const EMAIL = 'nsangwaiya@gmail.com'
@@ -127,7 +128,6 @@ export const SIMULATIONS = [
   { track: 'M&A, PE & project finance', items: [['Goodwin', 'Private equity deal structuring and M&A'], ['DLA Piper', 'Corporate M&A for AI innovation'], ['Bryan Cave Leighton Paisner', 'Private equity and corporate M&A'], ['Bryan Cave Leighton Paisner', 'Real estate debt financing'], ['Mayer Brown', 'Financing renewable energy projects'], ['Ashurst', 'Energy and large-scale infrastructure projects'], ['Gateley', 'Corporate transactions and M&A law']] },
 ]
 export const HONOURS = [
-  { title: 'Elite basketball athlete & team captain', sub: 'Al Nasr Club · Dubai Tribe U16 & U19 · RIT Dubai men\'s team · 2018 to present', text: "6'6\" starting forward/center. Captained Dubai Tribe across both U16 and U19 divisions. Competed internationally in European club tournaments in Austria and GCC tournaments in Oman. Selected for elite athlete development at Combine Academy in North Carolina, USA. Recipient of multiple tournament MVP citations." },
   { title: 'Certificate of Recognition, CBI Hackathon', sub: 'Commercial Bank International · 24 September 2026', text: 'Recognised for successful participation in the CBI Hackathon, run by Commercial Bank International in the UAE.' },
   { title: '1st place overall, Deloitte Business Simulation', sub: 'Edumundo · Oct 2025', text: 'Ranked 1st among all participating university teams internationally in financial ratio analysis, capital allocation and sustained profitability.' },
   { title: 'Selected participant, Entrepreneurship Bootcamp', sub: 'RIT Dubai · Feb 2026', text: 'Completed intensive Harvard Business Impact Simulation on high-velocity venture building, market scaling and early-stage cap table management.' },
@@ -156,4 +156,24 @@ export const FAQ = [
   { q: 'What technical infrastructure and data products has Neil developed?', a: 'I build and maintain production retrieval and extraction tooling. Through Bindler (bindler.co) I build and sell source-cited Excel workbooks for sustainability disclosure, climate reporting and project finance, from CSRD and IFRS S2 to solar, wind and battery storage models, sold on Gumroad, Flevy, Eloquens and eFinancialModels, alongside seventeen free calculators that run in the browser and the same rule engines published as a JSON API. I have also authored seven data extraction tools on Apify that reconstruct reading order from raw PDF glyph coordinates, resolve irregular HTML tables and ingest complex developer documentation. I founded Solandor (solandor.co), a free catalogue that now holds 14,477 clean energy projects across 25 countries, every record naming the public source it came from.' },
   { q: "What is Neil's background as a student athlete?", a: 'Standing 6′6″, I have competed at elite levels in basketball since 2018. I served as team captain for Dubai Tribe (U16 and U19 divisions), played for Al Nasr Club, and currently compete for RIT Dubai. My athletic development includes international tournaments across Europe and the GCC, as well as high-intensity training at Combine Academy in North Carolina, USA.' },
   { q: 'How does Neil bridge finance theory with the tools behind it?', a: 'Instead of relying on aggregated commercial datasets with opaque methodology, I engineer custom extraction harnesses that scrape, parse, and structure primary source government and corporate filings (DEA reports, reserve bank auction notices, EU CBAM annexes). This end-to-end provenance guarantees complete methodological transparency and reproducible statistical findings.' },
+]
+
+// The athlete section. Every line is from the basketball record already on
+// this page and on the CV; nothing new is claimed.
+export const ATHLETE = {
+  text: "Starting forward and center. I captained Dubai Tribe through both the U16 and U19 divisions, played for Al Nasr Club, and now play for the RIT Dubai men's team. Club tournaments in Austria, GCC tournaments in Oman, and elite athlete development at Combine Academy in North Carolina, with multiple tournament MVP citations along the way.",
+  facts: [
+    { value: '6\u20326\u2033', label: 'Forward and center' },
+    { value: '2018', label: 'Competing since' },
+    { value: 'U16 + U19', label: 'Captain, Dubai Tribe' },
+    { value: '3', label: 'Countries abroad: Austria, Oman, USA' },
+  ],
+  teams: ['Al Nasr Club', 'Dubai Tribe', 'RIT Dubai', 'Combine Academy, USA'],
+}
+// The tape under the hero. Only figures that already appear, sourced, further
+// down this page. A ticker of invented prices would be decoration that lies.
+export const TAPE = [
+  ['Solandor', '14,477 projects'], ['On record', '1,596 GW'], ['Bindler', '41 workbooks'],
+  ['Greenium', '2.0 bps'], ['CBAM tracking error', '23 bps'], ['UNDP SDG Finance', '98% avg'],
+  ['Deloitte simulation', '#1'], ['SSRN', '2 papers'], ['Apify', '7 tools'], ['AIToolFinder', '550 tools'],
 ]

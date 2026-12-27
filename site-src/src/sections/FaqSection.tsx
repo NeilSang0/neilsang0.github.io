@@ -6,7 +6,7 @@ import { FAQ } from '../content'
 // construction: site-src/index.html is generated from this array.
 export default function FaqSection() {
   return (
-    <Section id="faq" tone="dark" title="Questions" kicker="The things people ask most often." z={50}>
+    <Section id="faq" tone="dark" title="Questions" kicker="The things people ask most often." z={70}>
       <div style={{ borderBottom: '1px solid rgba(215,226,234,0.16)' }}>
         {FAQ.map((f) => (
           <Disclosure key={f.q} title={f.q}>

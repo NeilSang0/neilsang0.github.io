@@ -59,14 +59,17 @@ page can never show a figure that is not real. Both it and Magnet stop under
 `prefers-reduced-motion`. `AnimatedText.tsx` is unused but kept.
 
 ## Sections (redesigned 27 December 2026)
-Nine blocks in `App.tsx`, in order: `Header` (fixed, section links plus a
-scroll-progress rule), Hero, marquee strip, About (three lines: Publish, Build,
-Sell), **Work** (one card per venture: Solandor, Bindler with two disclosures,
-AIToolFinder), Research, **Experience** (roles and education side by side),
-**Background** (job simulations, credentials, honours, skills, each behind a
-count), FAQ, Contact. `components/Section.tsx` draws the sheet and the heading;
-`components/Disclosure.tsx` is the collapse. The ground flips dark to white
-three times, not ten, and z-index rises 10, 20, 30, 40, 50, 60.
+`App.tsx`, in order: `Header` (fixed, marks the section you are in), Hero (with
+`Instruments`: three wired frames labelled Publish, Build, Sell), `Tape` (a
+ticker of figures that are all sourced further down the page), marquee strip,
+About, **Work** (sticky stacking venture cards), Research, Experience,
+**Training** (job simulations on a pinned horizontal rail, then credentials
+with score bars that fill and count up), **Athlete** (basketball, with a half
+court that draws on scroll), **Recognition** (honours open, skills in a
+disclosure), FAQ, Contact. Each section ends in a `Bridge` link to the next.
+`components/Section.tsx` draws the sheet; z-index rises 10 to 80. Basketball
+lives in `ATHLETE` in `content.ts`, not in `HONOURS`. The horizontal rail and
+the card stack are md-and-up only; phones get plain lists.
 
 The fifteen-section build of 18 Sep 2026 is gone: Services, Projects and
 Building said the same thing three times, and Simulations, Honours, Credentials,

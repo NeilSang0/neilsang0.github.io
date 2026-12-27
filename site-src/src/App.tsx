@@ -5,7 +5,10 @@ import AboutSection from './sections/AboutSection'
 import WorkSection from './sections/WorkSection'
 import ResearchSection from './sections/ResearchSection'
 import PathSection from './sections/PathSection'
-import BackgroundSection from './sections/BackgroundSection'
+import TrainingSection from './sections/TrainingSection'
+import AthleteSection from './sections/AthleteSection'
+import RecognitionSection from './sections/RecognitionSection'
+import Tape from './components/Tape'
 import FaqSection from './sections/FaqSection'
 import ContactSection from './sections/ContactSection'
 
@@ -17,12 +20,15 @@ export default function App() {
       <Header />
       <main style={{ background: '#0C0C0C', overflowX: 'clip' }}>
         <HeroSection />
+        <Tape />
         <MarqueeSection />
         <AboutSection />
         <WorkSection />
         <ResearchSection />
         <PathSection />
-        <BackgroundSection />
+        <TrainingSection />
+        <AthleteSection />
+        <RecognitionSection />
         <FaqSection />
         <ContactSection />
       </main>

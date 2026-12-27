@@ -7,6 +7,17 @@ export default function Header() {
   const [solid, setSolid] = useState(false)
   const [progress, setProgress] = useState(0)
   const [open, setOpen] = useState(false)
+  const [here, setHere] = useState('')
+
+  useEffect(() => {
+    const els = NAV.map((n) => document.querySelector(n.href)).filter(Boolean) as Element[]
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setHere('#' + e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     const onScroll = () => {
@@ -25,19 +36,19 @@ export default function Header() {
         <a href="#top" className="text-[#D7E2EA] font-semibold uppercase tracking-[0.2em] text-[0.7rem] md:text-xs hover:opacity-70 transition-opacity duration-200">
           Neil Sangwaiya
         </a>
-        <nav aria-label="Sections" className="hidden sm:flex items-center gap-6 md:gap-9">
+        <nav aria-label="Sections" className="hidden md:flex items-center gap-5 lg:gap-8">
           {NAV.map((n) => (
-            <a key={n.label} href={n.href} className="text-[#D7E2EA] font-light uppercase tracking-[0.14em] text-[0.68rem] md:text-xs opacity-70 hover:opacity-100 transition-opacity duration-200">
+            <a key={n.label} href={n.href} aria-current={here === n.href ? 'true' : undefined} className="text-[#D7E2EA] font-light uppercase tracking-[0.14em] text-[0.68rem] md:text-xs hover:opacity-100 transition-opacity duration-200" style={{ opacity: here === n.href ? 1 : 0.6, borderBottom: here === n.href ? '1px solid #BE4C00' : '1px solid transparent', paddingBottom: 3 }}>
               {n.label}
             </a>
           ))}
         </nav>
-        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="menu" className="sm:hidden text-[#D7E2EA] uppercase tracking-[0.14em] text-[0.68rem] font-light">
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="menu" className="md:hidden text-[#D7E2EA] uppercase tracking-[0.14em] text-[0.68rem] font-light">
           {open ? 'Close' : 'Menu'}
         </button>
       </div>
       {open && (
-        <nav id="menu" aria-label="Sections" className="sm:hidden px-6 pb-4 flex flex-col gap-3" style={{ background: 'rgba(12,12,12,0.95)' }}>
+        <nav id="menu" aria-label="Sections" className="md:hidden px-6 pb-4 flex flex-col gap-3" style={{ background: 'rgba(12,12,12,0.95)' }}>
           {NAV.map((n) => (
             <a key={n.label} href={n.href} onClick={() => setOpen(false)} className="text-[#D7E2EA] font-light uppercase tracking-[0.14em] text-sm py-1">
               {n.label}

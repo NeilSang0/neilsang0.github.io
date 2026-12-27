@@ -1,5 +1,6 @@
 import FadeIn from '../components/FadeIn'
 import Section from '../components/Section'
+import Bridge from '../components/Bridge'
 import { LiveProjectButton } from '../components/Buttons'
 import { PAPERS } from '../content'
 
@@ -29,6 +30,7 @@ export default function ResearchSection() {
           </FadeIn>
         ))}
       </div>
+      <Bridge to="#experience" label="where I have worked and studied" tone="light" />
     </Section>
   )
 }

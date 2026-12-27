@@ -12,7 +12,7 @@ const ROUTES = [
 
 export default function ContactSection() {
   return (
-    <footer id="contact" className="relative rounded-t-[32px] sm:rounded-t-[44px] md:rounded-t-[56px] -mt-8 sm:-mt-10 md:-mt-12 px-6 sm:px-10 md:px-16 lg:px-20 pt-16 sm:pt-20 md:pt-24 pb-10" style={{ background: '#FFFFFF', zIndex: 60 }}>
+    <footer id="contact" className="relative rounded-t-[32px] sm:rounded-t-[44px] md:rounded-t-[56px] -mt-8 sm:-mt-10 md:-mt-12 px-6 sm:px-10 md:px-16 lg:px-20 pt-16 sm:pt-20 md:pt-24 pb-10" style={{ background: '#FFFFFF', zIndex: 80 }}>
       <div className="max-w-[1240px] mx-auto">
         <FadeIn as="h2" y={30} className="text-[#0C0C0C] font-black uppercase leading-none tracking-tight" style={{ fontSize: 'clamp(2rem, 7vw, 92px)' }}>
           Get in touch

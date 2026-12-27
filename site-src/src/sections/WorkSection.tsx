@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion
 import FadeIn from '../components/FadeIn'
 import Disclosure from '../components/Disclosure'
 import Section from '../components/Section'
+import Bridge from '../components/Bridge'
 import { LiveProjectButton } from '../components/Buttons'
 import {
   LINKS, SOLANDOR_TEXT, SOLANDOR_FIGURES, BINDLER_TEXT, BINDLER_FIGURES,
@@ -76,7 +77,7 @@ export default function WorkSection() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
 
   return (
-    <Section id="work" tone="dark" title="What I built" kicker="Two live ventures and the tooling under them. Every link goes to the thing itself, not a case study." z={10}>
+    <Section id="work" tone="dark" title="What I built" kicker="Two live ventures and the tooling under them. Every link goes to the thing itself, not a case study." z={10} backdrop="top">
       <div ref={ref}>
         {VENTURES.map((v, i) => (
           <StickyVenture key={v.name} v={v} i={i} total={VENTURES.length} progress={scrollYProgress} />
@@ -127,6 +128,7 @@ export default function WorkSection() {
           </Disclosure>
         </Panel>
       </FadeIn>
+      <Bridge to="#research" label="the two papers" />
     </Section>
   )
 }

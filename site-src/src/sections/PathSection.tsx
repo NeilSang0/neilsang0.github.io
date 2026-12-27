@@ -1,5 +1,6 @@
 import FadeIn from '../components/FadeIn'
 import Section, { rule } from '../components/Section'
+import Bridge from '../components/Bridge'
 import { EXPERIENCE, SCHOOLS } from '../content'
 
 const C = '#D7E2EA'
@@ -39,6 +40,7 @@ export default function PathSection() {
           ))}
         </FadeIn>
       </div>
+      <Bridge to="#training" label="the training on top of the degree" />
     </Section>
   )
 }

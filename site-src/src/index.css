@@ -28,4 +28,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid #D7E2EA; outline-offs
     repeating-linear-gradient(0deg, rgba(215,226,234,0.05) 0 1px, transparent 1px 36px);
   animation: fx-grid-pan 30s linear infinite;
 }
-@media (prefers-reduced-motion: reduce) { .fx-drift, .fx-grid { animation: none; } }
+@keyframes fx-pulse-y { from { transform: translate3d(0, -100%, 0); } to { transform: translate3d(0, 100%, 0); } }
+.fx-pulse { animation: fx-pulse-y 9s linear infinite; }
+@keyframes fx-cell { 0%, 30%, 100% { opacity: 0.1; } 8%, 20% { opacity: 0.95; } }
+.fx-cell { animation: fx-cell 6.4s ease-in-out infinite; }
+@keyframes fx-bar { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+.fx-bar { transform-origin: 50% 100%; animation: fx-bar 4.8s ease-in-out infinite; }
+@keyframes fx-dash { to { stroke-dashoffset: -40; } }
+.fx-dash { stroke-dasharray: 4 6; animation: fx-dash 3s linear infinite; }
+@keyframes fx-spin { to { transform: rotate(360deg); } }
+.fx-spin { transform-origin: 50% 50%; transform-box: fill-box; animation: fx-spin 16s linear infinite; }
+.fx-tape { animation: fx-drift-x 55s linear infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .fx-drift, .fx-grid, .fx-pulse, .fx-cell, .fx-bar, .fx-dash, .fx-spin, .fx-tape { animation: none; } }
