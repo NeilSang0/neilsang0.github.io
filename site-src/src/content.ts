@@ -26,11 +26,16 @@ export const WHAT_I_DO = [
 ]
 export const ABOUT_TEXT =
   "Finance undergraduate at RIT Dubai working at the intersection of sustainable finance and applied technology. I publish independent quantitative research with full methodology disclosure on SSRN, and I build and operate the data infrastructure behind it: Solandor, a free catalogue of clean energy projects and their funders, and Bindler, source-cited finance and sustainability workbooks. Let's build something worth checking."
+// What a stranger can go and check in one click. Solandor's two figures are
+// read off its live homepage (27 Dec 2026), the workbook count off bindler.co,
+// and both papers are public on SSRN. The research findings that used to sit
+// here (2.0 bps, 23 bps) now live in the Research section, where the method
+// that produced them is next to them.
 export const FACTS = [
-  { value: '2.0 bps', label: 'Sovereign greenium' },
-  { value: '23 bps', label: 'CBAM Gulf tracking error' },
-  { value: '98% avg', label: 'UNDP SDG Finance Academy' },
-  { value: '#1 rank', label: 'Deloitte simulation' },
+  { value: '14,477', label: 'Projects catalogued' },
+  { value: '1,596 GW', label: 'Capacity on record' },
+  { value: '41', label: 'Workbooks on sale' },
+  { value: '2', label: 'Papers on SSRN' },
 ]
 export const SERVICES = [
   { name: 'Empirical research', text: 'Independent quantitative notes on SSRN, built from primary-source government and market data with the full methodology and replication package disclosed.' },
