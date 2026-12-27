@@ -15,15 +15,17 @@ export function ContactButton({ href = '#contact', label = 'Contact Me' }: { hre
   )
 }
 
-export function LiveProjectButton({ href, label = 'Live Project' }: { href: string; label?: string }) {
+export function LiveProjectButton({ href, label = 'Live Project', tone = 'dark' }: { href: string; label?: string; tone?: 'dark' | 'light' }) {
+  const dark = tone === 'dark'
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-block rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-medium uppercase tracking-widest px-6 py-2.5 sm:px-8 sm:py-3 text-xs sm:text-sm transition-colors duration-200 hover:bg-[#D7E2EA]/10 whitespace-nowrap"
+      className={`inline-flex items-center gap-2 rounded-full border font-medium uppercase tracking-widest px-6 py-2.5 sm:px-7 sm:py-3 text-[0.68rem] sm:text-xs transition-colors duration-200 whitespace-nowrap ${dark ? 'border-[rgba(215,226,234,0.55)] text-[#D7E2EA] hover:bg-[rgba(215,226,234,0.1)]' : 'border-[rgba(12,12,12,0.4)] text-[#0C0C0C] hover:bg-[rgba(12,12,12,0.06)]'}`}
     >
       {label}
+      <span aria-hidden="true">↗</span>
     </a>
   )
 }

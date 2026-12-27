@@ -4,7 +4,11 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body, #root { background: #0C0C0C; font-family: 'Kanit', sans-serif; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body { -webkit-font-smoothing: antialiased; }
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 0.75rem 1rem; background: #D7E2EA; color: #0C0C0C; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+::selection { background: #7621B0; color: #fff; }
 .hero-heading {
   background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
   -webkit-background-clip: text; background-clip: text;

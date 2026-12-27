@@ -6,7 +6,7 @@ function Row({ images, dir, offset }: { images: string[]; dir: 1 | -1; offset: n
   return (
     <div className="flex gap-3" style={{ transform: `translateX(${dir * (offset - 200)}px)`, willChange: 'transform', width: 'max-content' }}>
       {tripled.map((src, i) => (
-        <img key={i} src={src} alt="" loading="lazy" decoding="async" width={420} height={270} className="w-[420px] h-[270px] rounded-2xl object-cover object-top flex-none bg-[#161616]" />
+        <img key={i} src={src} alt="" loading="lazy" decoding="async" width={420} height={270} className="w-[300px] h-[195px] sm:w-[360px] sm:h-[232px] md:w-[420px] md:h-[270px] rounded-2xl object-cover object-top flex-none bg-[#161616]" />
       ))}
     </div>
   )
@@ -27,7 +27,7 @@ export default function MarqueeSection() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   return (
-    <section ref={ref} className="pt-16 sm:pt-20 md:pt-28 pb-8 flex flex-col gap-3 overflow-hidden" style={{ background: '#0C0C0C' }} aria-label="Pages Neil has built">
+    <section ref={ref} className="pt-14 sm:pt-16 md:pt-20 pb-6 flex flex-col gap-3 overflow-hidden" style={{ background: '#0C0C0C' }} aria-label="Pages Neil has built">
       <Row images={ROW1} dir={1} offset={offset} />
       <Row images={ROW2} dir={-1} offset={offset} />
     </section>

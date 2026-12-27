@@ -1,20 +1,19 @@
 import FadeIn from '../components/FadeIn'
-import AnimatedText from '../components/AnimatedText'
-import { ContactButton } from '../components/Buttons'
-import { ABOUT_TEXT } from '../content'
+import { WHAT_I_DO } from '../content'
 
 export default function AboutSection() {
   return (
-    <section id="about" className="relative min-h-screen flex flex-col items-center justify-center px-6 sm:px-10 md:px-16 lg:px-20 py-20" style={{ background: '#0C0C0C' }}>
-
-      <div className="flex flex-col items-center gap-10 sm:gap-14 md:gap-16">
-        <FadeIn as="h2" delay={0} y={40} className="hero-heading font-black uppercase leading-none tracking-tight text-center" style={{ fontSize: 'clamp(2rem, 7.5vw, 104px)' }}>
-          About me
-        </FadeIn>
-        <AnimatedText text={ABOUT_TEXT} className="text-[#D7E2EA] font-medium text-center leading-relaxed max-w-[560px]" style={{ fontSize: 'clamp(0.9rem, 1.45vw, 1.08rem)' }} />
-      </div>
-      <div className="mt-12 sm:mt-14 md:mt-16">
-        <ContactButton />
+    <section id="about" className="relative px-6 sm:px-10 md:px-16 lg:px-20 py-20 sm:py-24 md:py-28" style={{ background: '#0C0C0C', zIndex: 5 }}>
+      <div className="max-w-[1240px] mx-auto grid md:grid-cols-3 gap-10 md:gap-8">
+        {WHAT_I_DO.map((w, i) => (
+          <FadeIn key={w.k} delay={i * 0.12} className="flex flex-col gap-3 pt-6" style={{ borderTop: '1px solid rgba(215,226,234,0.14)' }}>
+            <span className="flex items-baseline gap-3">
+              <span className="text-[#D7E2EA] font-light tabular-nums" style={{ opacity: 0.35, fontSize: '0.72rem' }}>{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-[#D7E2EA] font-medium uppercase tracking-[0.14em]" style={{ fontSize: 'clamp(0.8rem, 1.1vw, 0.95rem)' }}>{w.k}</span>
+            </span>
+            <p className="text-[#D7E2EA] font-light leading-relaxed max-w-[42ch]" style={{ fontSize: 'clamp(0.85rem, 1.25vw, 1.05rem)', opacity: 0.7 }}>{w.t}</p>
+          </FadeIn>
+        ))}
       </div>
     </section>
   )

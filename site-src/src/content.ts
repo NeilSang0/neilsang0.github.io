@@ -1,9 +1,10 @@
 // Every line here is Neil's own information, carried over from the previous
 // build of the site. Nothing is invented; figures come from the SSRN papers.
 export const NAV = [
-  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
   { label: 'Research', href: '#research' },
-  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Background', href: '#background' },
   { label: 'Contact', href: '#contact' },
 ]
 export const EMAIL = 'nsangwaiya@gmail.com'
@@ -16,7 +17,13 @@ export const LINKS = {
   bindler: 'https://bindler.co',
   apify: 'https://apify.com/bindler',
 }
-export const HERO_TAGLINE = 'a finance undergraduate and sustainable-finance researcher building the data behind the theory'
+export const HERO_TAGLINE = 'finance undergraduate in Dubai. I publish the research and build the data behind it.'
+// Three plain sentences in place of the old paragraph: what I do, split.
+export const WHAT_I_DO = [
+  { k: 'Publish', t: 'Two quantitative papers on SSRN, priced from primary sources with the full method and data disclosed.' },
+  { k: 'Build', t: 'Solandor, a free catalogue of clean energy projects and the investors behind them, running live on its own pipelines.' },
+  { k: 'Sell', t: 'Bindler, source-cited Excel workbooks and free browser tools for the regulations finance teams have to file.' },
+]
 export const ABOUT_TEXT =
   "Finance undergraduate at RIT Dubai working at the intersection of sustainable finance and applied technology. I publish independent quantitative research with full methodology disclosure on SSRN, and I build and operate the data infrastructure behind it: Solandor, a free catalogue of clean energy projects and their funders, and Bindler, source-cited finance and sustainability workbooks. Let's build something worth checking."
 export const FACTS = [
@@ -69,8 +76,14 @@ export const CATALOGUE = [
   { group: 'Project & corporate finance', items: [['Solar PV Project Finance', `${B}/solar-pv-project-finance/`], ['Wind Project Finance', `${B}/wind-project-finance/`], ['BESS Project Finance', `${B}/bess-project-finance/`], ['Integrated 3-Statement DCF Valuation', `${B}/dcf-model/`], ['SaaS Financial Model, 36 months', `${B}/saas-model/`], ['UAE Corporate Tax', `${B}/uae-corporate-tax/`]] },
   { group: 'Services', items: [['Bespoke workbook builds', `${B}/bespoke-build/`], ['Advisory services', `${B}/services/`]] },
 ]
-export const SHELVES = 'Sold through Gumroad with single, team and consultancy licences; listings in review on Eloquens, eFinancialModels and Flevy.'
-export const SHELF_LINKS = [['Gumroad', 'https://bindler6.gumroad.com'], ['Eloquens', 'https://www.eloquens.com/channel/neil-sangwaiya-bindler']]
+export const SHELVES = 'Single, team and consultancy licences on every product.'
+export const SHELF_LINKS: [string, string][] = [
+  ['Gumroad', 'https://bindler6.gumroad.com'],
+  ['Flevy', 'https://flevy.com'],
+  ['Eloquens', 'https://www.eloquens.com/channel/neil-sangwaiya-bindler'],
+  ['Apify', 'https://apify.com/bindler'],
+  ['Leanpub', 'https://leanpub.com/autopilot-company'],
+]
 export const APIFY_TOOLS = [
   { name: 'PDF to Clean Markdown', text: 'Reconstructs exact reading order from raw bounding-box glyph coordinates; detects multi-column layouts and re-synthesizes hyphenated split words.' },
   { name: 'HTML Table Extractor', text: 'Expands irregular colspan and rowspan attributes into strict rectangular matrices, handling stacked multi-tier headers and ARIA tree branches.' },
@@ -79,7 +92,22 @@ export const APIFY_TOOLS = [
   { name: 'Zendesk, Discourse & WordPress Extractors', text: 'Three enterprise forum and CMS extractors with full taxonomy resolution, thread nesting preservation and cursor-based pagination recovery.' },
 ]
 export const AITOOLFINDER = { href: 'https://aitoolfinder.neil-lancers.workers.dev/', text: 'Performance comparison directory benchmarking over 50 enterprise and developer-focused AI tools across 10 taxonomy verticals, compiled on Cloudflare Workers edge architecture for sub-20ms global delivery.' }
-export const SOLANDOR_TEXT = 'B2B clean energy capital intelligence platform mapping renewable investments across the Gulf Cooperation Council, South Asia and Southeast Asia. Scheduled automated ingestion from regulatory filings, serverless edge microservices on Cloudflare Workers, cron pipelines and exponential backoff retry mechanics.'
+export const SOLANDOR_TEXT = 'A free catalogue of clean energy projects and the investors who fund them across the Gulf, South Asia and South East Asia. Every record names the public source it came from. Scheduled ingestion from regulatory filings, normalisation across inconsistent schemas, and the front end serving it, all on Cloudflare Workers.'
+// Figures read off the live homepage on 27 December 2026.
+export const SOLANDOR_FIGURES = [
+  { value: '14,477', label: 'projects on record' },
+  { value: '25', label: 'countries' },
+  { value: '1,596 GW', label: 'capacity counted' },
+  { value: '201', label: 'checked by their owners' },
+]
+export const BINDLER_TEXT = 'Excel workbooks, decks and datasets for the regulations finance teams have to file, with every figure and threshold cited to the regulation it comes from and recalculated before listing. Free tools run in the browser with no sign-up, and the same rule engines are published as a JSON API.'
+// Read off bindler.co on 27 December 2026: the Flevy shelf line (28 workbooks
+// and the ETS dataset) and the free-tools line (17 calculators).
+export const BINDLER_FIGURES = [
+  { value: '28', label: 'workbooks' },
+  { value: '17', label: 'free calculators' },
+  { value: '5', label: 'shelves' },
+]
 export const SIMULATIONS = [
   { track: 'Banking, markets & asset management', items: [['Citi', 'Investment Banking: M&A valuation and financial spreading'], ['Bank of America', 'DCF model design and valuation sensitivity tables'], ['Goldman Sachs', 'Global Markets risk assessment'], ['Goldman Sachs', 'Asset Management operations'], ['Fidelity International', 'Quantitative portfolio optimisation and Sharpe ratio balancing'], ['Wells Fargo', 'Commercial Banking lending and credit structuring']] },
   { track: 'Strategy & climate finance', items: [['BCG', 'Climate & Sustainability net zero roadmapping'], ['BCG', 'Strategic management consulting'], ['Oliver Wyman', 'Climate and financed Scope 3 emissions'], ['ACCA', 'Sustainability and ESG integration in banking'], ['Clifford Chance', 'Climate change regulatory and disclosure directives']] },
@@ -112,7 +140,7 @@ export const SCHOOLS = [
 ]
 export const FAQ = [
   { q: "What are Neil Sangwaiya's primary empirical research specializations?", a: "My empirical research targets the pricing dynamics of sovereign green debt and cross-border regulatory environmental tariffs. On SSRN, I have published primary econometric investigations into India's Sovereign Green Bonds (quantifying the 2.0 bps greenium and analyzing auction truncation mechanics) as well as the quantitative equity risk of the EU's Carbon Border Adjustment Mechanism (CBAM) on ADX and DFM benchmark indices." },
-  { q: 'What technical infrastructure and data products has Neil developed?', a: 'I build and maintain production RAG and AI extraction tooling. Through Bindler (bindler.co), I build and sell source-cited Excel workbooks for sustainability disclosure, climate reporting and project finance, from CSRD and IFRS S2 to solar, wind and battery storage models, and I have authored seven data extraction tools on Apify that reconstruct reading order from raw PDF glyph coordinates, resolve irregular HTML tables, and ingest complex developer documentation. Additionally, I founded Solandor (solandor.co), a clean energy capital tracking platform powered by Cloudflare Workers and automated cron scrapers.' },
+  { q: 'What technical infrastructure and data products has Neil developed?', a: 'I build and maintain production retrieval and extraction tooling. Through Bindler (bindler.co) I build and sell source-cited Excel workbooks for sustainability disclosure, climate reporting and project finance, from CSRD and IFRS S2 to solar, wind and battery storage models, sold on Gumroad, Flevy, Eloquens and eFinancialModels, alongside seventeen free calculators that run in the browser and the same rule engines published as a JSON API. I have also authored seven data extraction tools on Apify that reconstruct reading order from raw PDF glyph coordinates, resolve irregular HTML tables and ingest complex developer documentation. I founded Solandor (solandor.co), a free catalogue that now holds 14,477 clean energy projects across 25 countries, every record naming the public source it came from.' },
   { q: "What is Neil's background as a student athlete?", a: 'Standing 6′6″, I have competed at elite levels in basketball since 2018. I served as team captain for Dubai Tribe (U16 and U19 divisions), played for Al Nasr Club, and currently compete for RIT Dubai. My athletic development includes international tournaments across Europe and the GCC, as well as high-intensity training at Combine Academy in North Carolina, USA.' },
   { q: 'How does Neil bridge finance theory with the tools behind it?', a: 'Instead of relying on aggregated commercial datasets with opaque methodology, I engineer custom extraction harnesses that scrape, parse, and structure primary source government and corporate filings (DEA reports, reserve bank auction notices, EU CBAM annexes). This end-to-end provenance guarantees complete methodological transparency and reproducible statistical findings.' },
 ]
