@@ -102,7 +102,10 @@ both now link here and share the entity ID `https://neilsang0.github.io/#person`
 `site/build_site.py` + `site/content/about.md`). Neil's 12 Sep "Solandor does
 not link back" rule above was overturned by that ruling; the link stands. The
 page carries a ProfilePage
-graph; keep `description` equal to the meta description. The portrait was
-removed on 27 September 2026 at Neil's request, so there is no `image` node, no
-`og:image`, and `neil.jpg` / `neil-sm.jpg` are deleted (still in git history).
-The hero carries his four figures where the photo used to sit. Never add a `sameAs` profile Neil has not confirmed exists.
+graph; keep `description` equal to the meta description. The old portrait was
+removed on 27 September 2026 at Neil's request. On 28 December 2026 he supplied
+six new photos, now in `photos/` (re-encoded, so no EXIF): `car.jpg` is the hero
+portrait, `id.jpg` is the schema `image` and `og:image` (`id-sm.jpg` is the
+header mark), `court.jpg` and `gym.jpg` sit in the Athlete section, `view.jpg`
+in the "Based in Dubai" block before Contact, `pro.jpg` beside the Contact
+heading. The three instruments moved from the hero onto the About cards. Never add a `sameAs` profile Neil has not confirmed exists.

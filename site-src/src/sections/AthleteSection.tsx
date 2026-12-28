@@ -55,8 +55,14 @@ export default function AthleteSection() {
             ))}
           </FadeIn>
         </div>
-        <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:justify-self-end">
-          <Court />
+        <div className="relative max-w-[460px] w-full mx-auto lg:mx-0 lg:justify-self-end pb-16 pr-10 sm:pr-16">
+          <div className="absolute -left-[18%] -top-[8%] w-[120%] opacity-60 pointer-events-none"><Court /></div>
+          <FadeIn className="relative rounded-[24px] overflow-hidden" style={{ border: '1px solid rgba(224,102,26,0.45)' }}>
+            <img src="photos/court.jpg" alt="Neil Sangwaiya in an RIT Dubai jersey during a timeout" width={1100} height={1533} loading="lazy" decoding="async" className="w-full h-auto block" />
+          </FadeIn>
+          <FadeIn delay={0.15} y={40} className="absolute right-0 bottom-0 w-[44%] rounded-[18px] overflow-hidden" style={{ border: '1px solid rgba(215,226,234,0.3)', boxShadow: '0 20px 50px -20px rgba(0,0,0,0.9)' }}>
+            <img src="photos/gym.jpg" alt="Neil Sangwaiya in the gym" width={900} height={1162} loading="lazy" decoding="async" className="w-full h-auto block" />
+          </FadeIn>
         </div>
       </div>
       <Bridge to="#recognition" label="awards and skills" />

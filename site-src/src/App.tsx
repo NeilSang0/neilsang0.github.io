@@ -9,6 +9,7 @@ import TrainingSection from './sections/TrainingSection'
 import AthleteSection from './sections/AthleteSection'
 import RecognitionSection from './sections/RecognitionSection'
 import Tape from './components/Tape'
+import DubaiSection from './sections/DubaiSection'
 import FaqSection from './sections/FaqSection'
 import ContactSection from './sections/ContactSection'
 
@@ -30,6 +31,7 @@ export default function App() {
         <AthleteSection />
         <RecognitionSection />
         <FaqSection />
+        <DubaiSection />
         <ContactSection />
       </main>
     </>

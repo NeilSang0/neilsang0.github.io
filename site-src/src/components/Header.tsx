@@ -33,7 +33,8 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50" style={{ transition: 'background 300ms ease, backdrop-filter 300ms ease', background: solid ? 'rgba(12,12,12,0.82)' : 'transparent', backdropFilter: solid ? 'saturate(140%) blur(12px)' : 'none' }}>
       <div className="flex items-center justify-between gap-6 px-6 md:px-10 lg:px-14 h-14 md:h-16 max-w-[1400px] mx-auto">
-        <a href="#top" className="text-[#D7E2EA] font-semibold uppercase tracking-[0.2em] text-[0.7rem] md:text-xs hover:opacity-70 transition-opacity duration-200">
+        <a href="#top" className="flex items-center gap-3 text-[#D7E2EA] font-semibold uppercase tracking-[0.2em] text-[0.7rem] md:text-xs hover:opacity-70 transition-opacity duration-200">
+          <img src="photos/id-sm.jpg" alt="" width={28} height={28} className="w-7 h-7 rounded-full object-cover" style={{ opacity: solid ? 1 : 0, transition: 'opacity 300ms ease' }} />
           Neil Sangwaiya
         </a>
         <nav aria-label="Sections" className="hidden md:flex items-center gap-5 lg:gap-8">

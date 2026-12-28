@@ -1,5 +1,6 @@
 import FadeIn from '../components/FadeIn'
 import Backdrop from '../components/Backdrop'
+import Instrument from '../components/Instruments'
 import { WHAT_I_DO } from '../content'
 
 export default function AboutSection() {
@@ -9,7 +10,8 @@ export default function AboutSection() {
       <div className="relative max-w-[1240px] mx-auto grid md:grid-cols-3 gap-10 md:gap-8">
         {WHAT_I_DO.map((w, i) => (
           <FadeIn key={w.k} delay={i * 0.12} className="flex flex-col gap-3 pt-6" style={{ borderTop: '1px solid rgba(215,226,234,0.14)' }}>
-            <span className="flex items-baseline gap-3">
+            <Instrument kind={i} />
+            <span className="flex items-baseline gap-3 mt-2">
               <span className="text-[#D7E2EA] font-light tabular-nums" style={{ opacity: 0.35, fontSize: '0.72rem' }}>{String(i + 1).padStart(2, '0')}</span>
               <span className="text-[#D7E2EA] font-medium uppercase tracking-[0.14em]" style={{ fontSize: 'clamp(0.8rem, 1.1vw, 0.95rem)' }}>{w.k}</span>
             </span>

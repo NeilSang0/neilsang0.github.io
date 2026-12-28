@@ -14,9 +14,14 @@ export default function ContactSection() {
   return (
     <footer id="contact" className="relative rounded-t-[32px] sm:rounded-t-[44px] md:rounded-t-[56px] -mt-8 sm:-mt-10 md:-mt-12 px-6 sm:px-10 md:px-16 lg:px-20 pt-16 sm:pt-20 md:pt-24 pb-10" style={{ background: '#FFFFFF', zIndex: 80 }}>
       <div className="max-w-[1240px] mx-auto">
-        <FadeIn as="h2" y={30} className="text-[#0C0C0C] font-black uppercase leading-none tracking-tight" style={{ fontSize: 'clamp(2rem, 7vw, 92px)' }}>
-          Get in touch
-        </FadeIn>
+        <div className="flex items-center gap-5 sm:gap-8">
+          <FadeIn y={20} className="flex-none">
+            <img src="photos/pro.jpg" alt="Neil Sangwaiya" width={900} height={1127} loading="lazy" decoding="async" className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 rounded-full object-cover" style={{ objectPosition: '50% 30%' }} />
+          </FadeIn>
+          <FadeIn as="h2" y={30} className="text-[#0C0C0C] font-black uppercase leading-none tracking-tight" style={{ fontSize: 'clamp(2rem, 7vw, 92px)' }}>
+            Get in touch
+          </FadeIn>
+        </div>
         <FadeIn as="p" delay={0.1} className="text-[#0C0C0C] font-light mt-4 max-w-[52ch]" style={{ fontSize: 'clamp(0.85rem, 1.25vw, 1.05rem)', opacity: 0.6 }}>
           Email is the quickest route. I read everything, and I reply to anything with a question in it.
         </FadeIn>
