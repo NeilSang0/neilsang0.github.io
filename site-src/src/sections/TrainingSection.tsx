@@ -40,7 +40,7 @@ function SimulationRail() {
     <>
       <div ref={ref} className="hidden md:block" style={{ height: `${n * 80}vh` }}>
         <div className="sticky top-0 h-[100svh] flex flex-col justify-center overflow-hidden">
-          <Backdrop tone="light" opacity={0.28} seed={4242} />
+          <Backdrop tone="light" opacity={0.28} seed={4242} extras="low" />
           <div className="relative flex items-end justify-between gap-8 mb-8">
             <div>
               <h3 className="font-black uppercase leading-none tracking-tight" style={{ color: C, fontSize: 'clamp(1.5rem, 3.4vw, 2.8rem)' }}>Job simulations</h3>
