@@ -21,7 +21,7 @@ export default function DubaiSection() {
             Based in Dubai
           </FadeIn>
           <FadeIn as="p" delay={0.1} className="text-[#D7E2EA] font-light leading-relaxed mt-6 max-w-[58ch]" style={{ opacity: 0.72, fontSize: 'clamp(0.9rem, 1.25vw, 1.08rem)' }}>
-            {ABOUT_TEXT}
+            {ABOUT_TEXT.split('. ')[0]}.
           </FadeIn>
           <FadeIn delay={0.2} className="mt-8"><ContactButton /></FadeIn>
         </div>

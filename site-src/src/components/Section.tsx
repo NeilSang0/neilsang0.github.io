@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useRef, type CSSProperties, type ReactNode } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import FadeIn from './FadeIn'
 import Backdrop from './Backdrop'
 
@@ -6,14 +7,19 @@ import Backdrop from './Backdrop'
 // subject, so the eye is not flipped between black and white every screen.
 export default function Section({ id, tone, title, kicker, z, children, className = '', backdrop = 'bottom', seed }: { id: string; tone: 'dark' | 'light'; title: string; kicker?: string; z: number; children: ReactNode; className?: string; backdrop?: 'bottom' | 'top' | 'none'; seed?: number }) {
   const dark = tone === 'dark'
+  const headRef = useRef<HTMLHeadingElement>(null)
+  const { scrollYProgress } = useScroll({ target: headRef, offset: ['start 1', 'start 0.55'] })
+  const hx = useTransform(scrollYProgress, [0, 1], ['-9%', '0%'])
+  const ho = useTransform(scrollYProgress, [0, 0.9], [0.08, 1])
+  const hs = useTransform(scrollYProgress, [0, 1], [0.94, 1])
   const style: CSSProperties = { background: dark ? '#0C0C0C' : '#FFFFFF', zIndex: z, position: 'relative' }
   return (
     <section id={id} className={`rounded-t-[32px] sm:rounded-t-[44px] md:rounded-t-[56px] -mt-8 sm:-mt-10 md:-mt-12 px-6 sm:px-10 md:px-16 lg:px-20 pt-16 sm:pt-20 md:pt-24 pb-20 sm:pb-24 md:pb-28 ${className}`} style={style}>
       <Backdrop tone={tone} opacity={dark ? 0.24 : 0.2} chart={backdrop} extras={backdrop === 'none' ? 'none' : 'edge'} seed={seed ?? 1000 + z * 77} />
       <div className="max-w-[1240px] mx-auto relative">
-        <FadeIn as="h2" y={30} className={`${dark ? 'hero-heading' : 'text-[#0C0C0C]'} font-black uppercase leading-none tracking-tight`} style={{ fontSize: 'clamp(2rem, 7vw, 92px)' }}>
+        <motion.h2 ref={headRef} className={`${dark ? 'hero-heading' : 'text-[#0C0C0C]'} font-black uppercase leading-none tracking-tight`} style={{ fontSize: 'clamp(2rem, 7vw, 92px)', x: hx, opacity: ho, scale: hs, transformOrigin: '0 50%' }}>
           {title}
-        </FadeIn>
+        </motion.h2>
         {kicker && (
           <FadeIn as="p" delay={0.1} className={`${dark ? 'text-[#D7E2EA]' : 'text-[#0C0C0C]'} font-light mt-4 max-w-[62ch]`} style={{ fontSize: 'clamp(0.85rem, 1.25vw, 1.05rem)', opacity: 0.6 }}>
             {kicker}

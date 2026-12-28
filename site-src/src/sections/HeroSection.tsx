@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import FadeIn from '../components/FadeIn'
 import Magnet from '../components/Magnet'
 import Backdrop from '../components/Backdrop'
@@ -5,11 +7,18 @@ import { ContactButton } from '../components/Buttons'
 import { HERO_TAGLINE, FACTS } from '../content'
 
 export default function HeroSection() {
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const headY = useTransform(scrollYProgress, [0, 1], ['0%', '-45%'])
+  const headO = useTransform(scrollYProgress, [0, 0.8], [1, 0.15])
+  const headScale = useTransform(scrollYProgress, [0, 1], [1, 1.08])
+  const faceY = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
   return (
-    <section id="top" className="relative min-h-[100svh] flex flex-col px-6 sm:px-10 md:px-16 lg:px-20 pt-24 md:pt-28 pb-10" style={{ overflowX: 'clip', background: '#0C0C0C' }}>
+    <section ref={ref} id="top" className="relative min-h-[100svh] flex flex-col px-6 sm:px-10 md:px-16 lg:px-20 pt-24 md:pt-28 pb-10" style={{ overflowX: 'clip', background: '#0C0C0C' }}>
       <Backdrop opacity={0.42} />
       {/* The portrait. On a phone it is a small round mark over the heading. */}
-      <FadeIn delay={0.35} y={30} className="hidden lg:block absolute right-[6%] top-[13%] h-[62%] aspect-[4/5] z-[1]">
+      <motion.div style={{ y: faceY }} className="hidden lg:block absolute right-[6%] top-[13%] h-[62%] aspect-[4/5] z-[1]">
+      <FadeIn delay={0.35} y={30} className="w-full h-full">
         <Magnet padding={90} strength={14} className="w-full h-full">
           <div className="relative w-full h-full rounded-[28px] overflow-hidden" style={{ border: '1px solid rgba(215,226,234,0.28)', boxShadow: '0 30px 80px -30px rgba(118,33,176,0.55)' }}>
             <img src="photos/car.jpg" alt="Neil Sangwaiya" width={940} height={1193} fetchPriority="high" className="w-full h-full object-cover" style={{ objectPosition: '50% 38%' }} />
@@ -18,15 +27,16 @@ export default function HeroSection() {
           </div>
         </Magnet>
       </FadeIn>
+      </motion.div>
       <div className="relative flex-1 flex flex-col justify-center max-w-[1240px] mx-auto w-full">
         <FadeIn delay={0.05} y={20} className="lg:hidden mb-6">
           <img src="photos/car.jpg" alt="Neil Sangwaiya" width={940} height={1193} className="w-20 h-20 rounded-full object-cover" style={{ objectPosition: '50% 34%', border: '1px solid rgba(215,226,234,0.35)' }} />
         </FadeIn>
-        <div className="overflow-hidden">
+        <motion.div style={{ y: headY, opacity: headO, scale: headScale, transformOrigin: '0 50%' }}>
           <FadeIn as="h1" delay={0.1} y={40} className="hero-heading font-black uppercase tracking-tight leading-[0.86] text-[14vw] sm:text-[12vw] md:text-[10.5vw] lg:text-[9.5vw]">
             Hi, i&apos;m neil
           </FadeIn>
-        </div>
+        </motion.div>
 
         <FadeIn as="p" delay={0.3} y={20} className="text-[#D7E2EA] font-light leading-snug mt-6 sm:mt-7 max-w-[34ch] sm:max-w-[46ch] lg:max-w-[30ch] xl:max-w-[36ch]" style={{ fontSize: 'clamp(0.95rem, 1.9vw, 1.5rem)' }}>
           {HERO_TAGLINE}
