@@ -60,7 +60,7 @@ export const PAPERS = [
   {
     id: 'SSRN 7251660', kind: 'Working paper · Aug 2026', href: LINKS.ssrn1,
     title: "India's Sovereign Green Bonds: Did Investors Actually Pay a Premium for Green?",
-    abstract: 'Tested for a "greenium" across seven matched sovereign auctions, finding green bonds priced on average 2.0 bps below the conventional curve (about ₹29 crore of annual saving). Showed the premium held only because the RBI cancelled or truncated auctions, a ₹10,302.6 crore borrowing shortfall, with genuine market demand appearing at the 30-year tenor while shorter maturities relied on constrained supply. Sourced entirely from DEA Public Debt Management reports and official auction data.',
+    abstract: 'Tested for a "greenium" across seven matched sovereign auctions, finding green bonds priced on average 2.0 bps below the conventional curve (a saving of at most about ₹29 crore a year). Showed the premium held only because the RBI cancelled or truncated auctions, a ₹10,302.6 crore borrowing shortfall, with genuine market demand appearing at the 30-year tenor while shorter maturities relied on constrained supply. Sourced entirely from DEA Public Debt Management reports and official auction data.',
     stats: [{ value: '2.0 bps', label: 'mean greenium' }, { value: '7', label: 'matched auctions' }, { value: '30Y', label: 'organic demand tenor' }],
   },
   {
