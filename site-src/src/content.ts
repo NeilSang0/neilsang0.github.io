@@ -66,7 +66,7 @@ export const PAPERS = [
   {
     id: 'SSRN 7256019', kind: 'Working paper · Aug 2026', href: LINKS.ssrn2,
     title: 'What Does CBAM Actually Cost a Gulf Equity Investor?',
-    abstract: "Measured how the EU's Carbon Border Adjustment Mechanism affects the top 27 ADX and DFM constituents (Aug 2023 to Jul 2026). Screening out CBAM-exposed names costs just 23 bps of annual tracking error, because a single constituent, Fertiglobe at 0.76% of market cap, drives the exposure. Flagged that the UAE's missing fertilizer default table forces Fertiglobe's ammonia and urea to face roughly double the per-tonne CBAM charge of identical Egyptian product.",
+    abstract: "Measured how the EU's Carbon Border Adjustment Mechanism affects the top 27 ADX and DFM constituents (Aug 2023 to Jul 2026). Screening out CBAM-exposed names costs just 23 bps of annual tracking error, because a single constituent, Fertiglobe at 0.76% of market cap, drives the exposure. Flagged that the UAE's missing fertilizer default table forces Fertiglobe's ammonia and urea to carry roughly double the default emissions value of identical Egyptian product.",
     stats: [{ value: 'Top 27', label: 'ADX / DFM universe' }, { value: '23 bps', label: 'annual tracking error' }, { value: '0.76%', label: 'Fertiglobe, exposure driver' }],
   },
 ]
